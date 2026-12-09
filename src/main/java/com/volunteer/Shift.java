@@ -5,10 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Зміна громадського проєкту. Таблиця: shifts.
- * Первинний ключ - природний номер зміни (задається вручну).
- */
+
 @Entity
 @Table(name = "shifts")
 public class Shift {
@@ -26,7 +23,6 @@ public class Shift {
     @OneToMany(mappedBy = "shift")
     private List<ShiftParticipation> participations = new ArrayList<>();
 
-    // Getters and Setters
     public int getShiftNumber() {
         return shiftNumber;
     }
