@@ -4,9 +4,6 @@ import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Волонтер. Рік приєднання - властивість волонтера. Таблиця: volunteers.
- */
 @Entity
 @Table(name = "volunteers")
 public class Volunteer {
@@ -27,7 +24,6 @@ public class Volunteer {
     @OneToMany(mappedBy = "volunteer")
     private List<ShiftParticipation> participations = new ArrayList<>();
 
-    // Getters and Setters
     public int getVolunteerId() {
         return volunteerId;
     }
