@@ -2,11 +2,6 @@ package com.volunteer;
 
 import java.time.LocalDate;
 
-/**
- * Data Transfer Object для рядка початкової таблиці "Волонтерський центр" у першій нормальній формі.
- * Складене поле "Навички волонтера" розділено: один рядок = одна навичка волонтера
- * в межах участі волонтера у зміні. Ключ рядка: (shiftNumber, volunteer, skill).
- */
 public class ShiftInfoDTO {
     private int shiftNumber;
     private LocalDate shiftDate;
@@ -18,7 +13,6 @@ public class ShiftInfoDTO {
     private int hoursWorked;
     private String skill;
 
-    // Constructor
     public ShiftInfoDTO(int shiftNumber, LocalDate shiftDate, String project, String coordinator,
                         String projectEmail, String volunteer, int joinYear, int hoursWorked, String skill) {
         this.shiftNumber = shiftNumber;
@@ -32,7 +26,6 @@ public class ShiftInfoDTO {
         this.skill = skill;
     }
 
-    // Getters and Setters
     public int getShiftNumber() {
         return shiftNumber;
     }
