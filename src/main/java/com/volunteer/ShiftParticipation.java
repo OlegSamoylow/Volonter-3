@@ -2,10 +2,6 @@ package com.volunteer;
 
 import javax.persistence.*;
 
-/**
- * Участь волонтера у зміні з підсумковим записом часу. Таблиця: shift_participations.
- * PK (shift_number, volunteer_id): волонтер має один підсумковий запис часу за зміну.
- */
 @Entity
 @Table(name = "shift_participations")
 public class ShiftParticipation {
@@ -25,7 +21,6 @@ public class ShiftParticipation {
     @Column(name = "hours_worked", nullable = false)
     private int hoursWorked;
 
-    // Getters and Setters
     public ShiftParticipationId getId() {
         return id;
     }
