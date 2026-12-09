@@ -2,10 +2,6 @@ package com.volunteer;
 
 import javax.persistence.*;
 
-/**
- * Зв'язок "волонтер - навичка" (M:N). Таблиця: volunteer_skills.
- * PK (volunteer_id, skill_id); обидві колонки також є зовнішніми ключами.
- */
 @Entity
 @Table(name = "volunteer_skills")
 public class VolunteerSkill {
@@ -22,7 +18,6 @@ public class VolunteerSkill {
     @JoinColumn(name = "skill_id")
     private Skill skill;
 
-    // Getters and Setters
     public VolunteerSkillId getId() {
         return id;
     }
