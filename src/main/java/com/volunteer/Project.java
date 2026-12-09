@@ -4,10 +4,6 @@ import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Проєкт волонтерського центру. Координатор і пошта закріплені за проєктом.
- * Таблиця: projects.
- */
 @Entity
 @Table(name = "projects")
 public class Project {
@@ -28,7 +24,6 @@ public class Project {
     @OneToMany(mappedBy = "project")
     private List<Shift> shifts = new ArrayList<>();
 
-    // Getters and Setters
     public int getProjectId() {
         return projectId;
     }
