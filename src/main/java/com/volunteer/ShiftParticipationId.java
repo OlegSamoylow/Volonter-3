@@ -5,9 +5,6 @@ import javax.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Складений первинний ключ таблиці shift_participations (shift_number, volunteer_id).
- */
 @Embeddable
 public class ShiftParticipationId implements Serializable {
     @Column(name = "shift_number")
