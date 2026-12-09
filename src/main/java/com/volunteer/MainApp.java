@@ -9,33 +9,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Головний клас клієнта бази даних волонтерського центру.
- *
- * <p>Програма за допомогою ORM-фреймворку Hibernate виконує дві транзакції:
- * <ul>
- *   <li>Перша: створення схеми бази даних (hbm2ddl) і додавання даних у таблиці projects, shifts,
- *       volunteers, skills, volunteer_skills та shift_participations.</li>
- *   <li>Друга: HQL-запит, який відновлює рядки початкової таблиці "Волонтерський центр"
- *       у першій нормальній формі та повертає їх як об'єкти {@link ShiftInfoDTO}.</li>
- * </ul>
- * </p>
- *
- * @see Project
- * @see Shift
- * @see Volunteer
- * @see Skill
- * @see VolunteerSkill
- * @see ShiftParticipation
- * @see ShiftInfoDTO
- */
 public class MainApp {
 
     public static void main(String[] args) {
-        // Виведення в UTF-8, щоб українські символи коректно відображались у консолі
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
 
-        // Створення фабрики сесій Hibernate
         SessionFactory factory = new Configuration()
                 .configure("hibernate.cfg.xml")
                 .addAnnotatedClass(Project.class)
@@ -46,17 +24,14 @@ public class MainApp {
                 .addAnnotatedClass(ShiftParticipation.class)
                 .buildSessionFactory();
 
-        // Перша транзакція: додавання даних
         try (Session session = factory.openSession()) {
             session.beginTransaction();
 
-            // Projects
             Project help = newProject("Допомога літнім", "Ганна Ткач", "help@example.org");
             Project river = newProject("Чистий берег", "Іван Мороз", "river@example.org");
             session.save(help);
             session.save(river);
 
-            // Skills
             Skill driving = newSkill("Водіння");
             Skill events = newSkill("Організація подій");
             Skill texts = newSkill("Робота з текстами");
@@ -68,7 +43,6 @@ public class MainApp {
             session.save(photo);
             session.save(repair);
 
-            // Volunteers
             Volunteer oksana = newVolunteer("Оксана Сидоренко", 2022);
             Volunteer yurii = newVolunteer("Юрій Мельник", 2024);
             Volunteer lesia = newVolunteer("Леся Романюк", 2023);
@@ -78,7 +52,6 @@ public class MainApp {
             session.save(lesia);
             session.save(petro);
 
-            // VolunteerSkills (навички є загальними властивостями волонтера)
             session.save(newVolunteerSkill(oksana, driving));
             session.save(newVolunteerSkill(oksana, events));
             session.save(newVolunteerSkill(yurii, texts));
@@ -87,7 +60,6 @@ public class MainApp {
             session.save(newVolunteerSkill(petro, driving));
             session.save(newVolunteerSkill(petro, repair));
 
-            // Shifts
             Shift s2001 = newShift(2001, LocalDate.of(2026, 9, 2), help);
             Shift s2002 = newShift(2002, LocalDate.of(2026, 9, 3), river);
             Shift s2003 = newShift(2003, LocalDate.of(2026, 9, 5), help);
@@ -98,8 +70,7 @@ public class MainApp {
             session.save(s2003);
             session.save(s2004);
             session.save(s2005);
-
-            // ShiftParticipations (12 записів участі з початкової таблиці)
+            
             session.save(newParticipation(s2001, oksana, 3));
             session.save(newParticipation(s2001, yurii, 4));
             session.save(newParticipation(s2001, petro, 2));
@@ -119,7 +90,6 @@ public class MainApp {
             e.printStackTrace();
         }
 
-        // Друга транзакція: вибірка початкової таблиці в 1НФ
         try (Session session = factory.openSession()) {
             session.beginTransaction();
 
@@ -161,7 +131,6 @@ public class MainApp {
         }
     }
 
-    // ---------- допоміжні методи створення об'єктів ----------
 
     private static Project newProject(String name, String coordinator, String email) {
         Project p = new Project();
