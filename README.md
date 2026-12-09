@@ -3,16 +3,6 @@
 Практична робота №3 
 Студент: Самойлов Олег Олегович, група КІ-25.
 
-## Схема бази даних (3НФ)
-
-| Таблиця | PK | FK | Атрибути |
-|---|---|---|---|
-| `projects` | `project_id` | — | `name` (UNIQUE), `coordinator`, `email` |
-| `shifts` | `shift_number` | `project_id → projects` | `shift_date` |
-| `volunteers` | `volunteer_id` | — | `full_name` (UNIQUE), `join_year` |
-| `skills` | `skill_id` | — | `name` (UNIQUE) |
-| `volunteer_skills` | (`volunteer_id`, `skill_id`) | → `volunteers`, → `skills` | — |
-| `shift_participations` | (`shift_number`, `volunteer_id`) | → `shifts`, → `volunteers` | `hours_worked` |
 
 ## Кроки виконання
 1. Встановлено локально PostgreSQL, Maven та Java 21.
