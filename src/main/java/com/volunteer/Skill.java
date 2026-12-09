@@ -2,9 +2,6 @@ package com.volunteer;
 
 import javax.persistence.*;
 
-/**
- * Довідник навичок волонтерів. Таблиця: skills.
- */
 @Entity
 @Table(name = "skills")
 public class Skill {
@@ -16,7 +13,6 @@ public class Skill {
     @Column(name = "name", nullable = false, unique = true)
     private String name;
 
-    // Getters and Setters
     public int getSkillId() {
         return skillId;
     }
